@@ -10,11 +10,11 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="section relative min-h-[85vh] flex items-center pt-28 pb-16"
+      className="section relative min-h-[85vh] flex items-center pt-20 pb-12 sm:pt-28 sm:pb-16"
       aria-label="Introduction"
     >
       <div className="container relative z-10">
-        <div className="grid lg:grid-cols-[1fr_400px] gap-12 lg:gap-8 items-center">
+        <div className="grid lg:grid-cols-[1fr_400px] gap-8 sm:gap-12 lg:gap-8 items-center">
           
           <motion.div
             variants={staggerContainer}
@@ -117,21 +117,21 @@ export default function Hero() {
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.7, delay: 0.4, ease: "easeOut" }}
-            className="hidden lg:block relative"
+            className="relative w-full max-w-lg mx-auto lg:max-w-none lg:mx-0"
           >
             <div className="absolute inset-0 bg-indigo-500/10 blur-[80px] rounded-full" />
-            <div className="relative rounded-lg border border-white/[0.08] bg-[#0c0c0e] p-6 shadow-2xl overflow-hidden">
-              <div className="flex gap-2 mb-6">
+            <div className="relative rounded-lg border border-white/[0.08] bg-[#0c0c0e] p-4 sm:p-6 shadow-2xl overflow-hidden">
+              <div className="flex gap-2 mb-4 sm:mb-6">
                 <div className="w-2.5 h-2.5 rounded-full bg-zinc-700" />
                 <div className="w-2.5 h-2.5 rounded-full bg-zinc-700" />
                 <div className="w-2.5 h-2.5 rounded-full bg-zinc-700" />
               </div>
               <div className="font-mono text-xs sm:text-sm text-zinc-400 leading-relaxed">
                 <p className="mb-2"><span className="text-indigo-400">const</span> developer <span className="text-indigo-400">=</span> {'{'}</p>
-                <p className="ml-4 mb-1">name: <span className="text-emerald-400">'Saylee Ramteke'</span>,</p>
-                <p className="ml-4 mb-1">role: <span className="text-emerald-400">'Full Stack & Web3'</span>,</p>
-                <p className="ml-4 mb-1">focus: [<span className="text-emerald-400">'Systems'</span>, <span className="text-emerald-400">'Smart Contracts'</span>],</p>
-                <p className="ml-4 mb-2">status: <span className="text-emerald-400">'Building'</span></p>
+                <p className="ml-3 sm:ml-4 mb-1">name: <span className="text-emerald-400">'Saylee Ramteke'</span>,</p>
+                <p className="ml-3 sm:ml-4 mb-1">role: <span className="text-emerald-400">'Full Stack & Web3'</span>,</p>
+                <p className="ml-3 sm:ml-4 mb-1">focus: [<span className="text-emerald-400">'Systems'</span>, <span className="text-emerald-400">'Smart Contracts'</span>],</p>
+                <p className="ml-3 sm:ml-4 mb-2">status: <span className="text-emerald-400">'Building'</span></p>
                 <p className="mb-4">{'}'};</p>
                 
                 <p className="mb-2 text-zinc-500">// Initialize</p>
