@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Saylee Ramteke — Developer Portfolio
 
-## Getting Started
+A personal portfolio website showcasing my projects, technical skills, open-source contributions, achievements, and experience.
 
-First, run the development server:
+## ✨ About
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+I'm a software developer interested in building practical and impactful applications across web development, backend systems, and emerging technologies.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+This portfolio highlights my work, projects, technical interests, and contributions.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🚀 Featured Projects
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Blood Bank Management System
 
-## Learn More
+A full-stack blood bank management application focused on managing blood inventory, authentication, and backend services.
 
-To learn more about Next.js, take a look at the following resources:
+**Tech:** Spring Boot · MySQL · React.js · REST APIs
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Supply Chain Tracker dApp
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+A blockchain-based supply chain tracking application designed to improve transparency and traceability using Ethereum smart contracts.
 
-## Deploy on Vercel
+**Tech:** Ethereum · Solidity · Hardhat · Ethers.js · Web3.js
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Saanjh
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+A digital platform focused on documenting and preserving India's monasteries and cultural heritage through an accessible web experience.
+
+## 🛠️ Technologies
+
+- **Languages:** C++, Java, JavaScript, TypeScript, Python, C, SQL
+- **Frontend:** React.js, Next.js, Tailwind CSS
+- **Backend:** Spring Boot, Node.js, REST APIs
+- **Blockchain:** Solidity, Ethereum, Hardhat, Ethers.js, Web3.js
+- **Databases:** MySQL, PostgreSQL
+- **Tools:** Git, GitHub, VS Code, IntelliJ IDEA, Postman, Linux
+
+## 📂 Project Structure
+
+```text
+portfolio-site/
+├── app/
+│   ├── components/
+│   ├── data.ts
+│   ├── globals.css
+│   ├── layout.tsx
+│   └── page.tsx
+├── public/
+│   ├── bloodbank.png
+│   ├── supplychain.png
+│   ├── saanjh.png
+│   └── resume.pdf
+├── package.json
+└── README.md
