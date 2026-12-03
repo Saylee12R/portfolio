@@ -1,143 +1,452 @@
-// Portfolio data — sourced entirely from Saylee Ramteke's resume (Saylee.pdf)
+// Factual portfolio dataset grounded strictly in Saylee Ramteke's uploaded resume.
+// Phone number intentionally omitted from public web display.
 
 export const personal = {
   name: "Saylee Ramteke",
-  title: "CS & Business Student at IIIT Lucknow",
-  tagline: "Building full-stack systems, blockchain applications, and contributing to open source.",
+  role: "Computer Science & Business · IIIT Lucknow",
+  headlineLead: "Somewhere between",
+  headlineAccent: "logic & imagination.",
+  intro:
+    "I'm Saylee Ramteke, a Computer Science & Business undergraduate at IIIT Lucknow building full-stack applications, exploring blockchain technologies, and solving algorithmic problems.",
   email: "rsaylee1202@gmail.com",
   github: "https://github.com/Saylee12R",
-  linkedin: "https://linkedin.com/in/saylee-ramteke",
+  githubHandle: "Saylee12R",
+  linkedin: "https://linkedin.com/in/Saylee-Ramteke",
+  linkedinHandle: "Saylee-Ramteke",
   resume: "/Saylee_Ramteke_Resume.pdf",
   location: "Lucknow, India",
+  gpa: "8.35",
 };
 
-export const about = {
-  paragraphs: [
-    "I'm a first-year B.Tech student studying Computer Science & Business at IIIT Lucknow. I build full-stack web applications, explore blockchain systems, and actively contribute to open-source projects.",
-    "My technical interests span from RESTful APIs with Spring Boot to decentralised applications on Ethereum. I enjoy the intersection of engineering and systems thinking — figuring out how pieces fit together, then making them work reliably.",
-    "When I'm not coding, I'm usually solving problems on Codeforces or CodeChef, reading about distributed systems, or exploring new technologies through community programs like GirlScript Summer of Code.",
-  ],
+export const nav = [
+  { id: "work", label: "Work", href: "#work" },
+  { id: "achievements", label: "Achievements", href: "#achievements" },
+  { id: "stack", label: "Stack", href: "#stack" },
+  { id: "about", label: "About", href: "#about" },
+  { id: "contact", label: "Contact", href: "#contact" },
+] as const;
+
+export type ProjectArchitectureNode = {
+  id: string;
+  label: string;
+  layer: string;
+  summary: string;
+  stack: string[];
 };
 
-export const education = {
-  institution: "Indian Institute of Information Technology, Lucknow",
-  degree: "B.Tech in Computer Science & Business",
-  duration: "2025 – 2029",
-  cgpa: "8.35",
-  highlights: [
-    "Dual discipline: Computer Science + Business Management",
-    "Currently in first year",
-  ],
+export type CelestialProject = {
+  id: "apheresis" | "janmitra";
+  index: string;
+  starName: string;
+  title: string;
+  subtitle: string;
+  period: string;
+  description: string;
+  problem: string;
+  implementation: string[];
+  features: string[];
+  tech: string[];
+  architecture: ProjectArchitectureNode[];
+  githubUrl: string;
+  githubLabel: string;
 };
 
-export const skills = {
-  languages: ["Java", "JavaScript", "TypeScript", "Python", "C++", "C", "SQL", "Bash", "HTML", "CSS"],
-  frontend: ["React.js", "Next.js", "Tailwind CSS"],
-  backend: ["Spring Boot", "Node.js", "REST APIs"],
-  blockchain: ["Solidity", "Hardhat", "Ethers.js", "Smart Contracts", "Web3.js"],
-  databases: ["MySQL", "PostgreSQL"],
-  tools: ["Git", "GitHub", "VS Code", "IntelliJ IDEA", "Postman", "Linux"],
-};
-
-export const projects = [
+export const projects: CelestialProject[] = [
   {
-    name: "Blood Bank Management System",
-    featured: true,
+    id: "apheresis",
+    index: "01",
+    starName: "Sector I // Healthcare Infrastructure",
+    title: "Apheresis",
+    subtitle: "Blood Bank Management System",
+    period: "May 2026",
     description:
-      "A full-stack web application that streamlines blood donation and request management for hospitals and donors. The system handles donor registration, blood inventory tracking, emergency requests, and donation camp coordination.",
-    contribution:
-      "Built the complete backend with Spring Boot, designed the MySQL schema, implemented role-based JWT authentication, and integrated a Gemini AI chatbot for compatibility guidance.",
-    tech: ["Java", "Spring Boot", "MySQL", "React.js", "REST APIs", "Gemini AI"],
-    github: "https://github.com/Saylee-Ramteke",
-    live: null,
-    highlight: "Built end-to-end — donor tracking, inventory management & AI guidance",
-    image: "/bloodbank.png",
+      "A full-stack blood bank management platform for donor tracking, inventory management, emergency requests, and donation camp coordination.",
+    problem:
+      "Blood banks and hospitals require role-scoped security, encrypted donor health records, rapid eligibility checks, and real-time visibility across blood stock and emergency requests.",
+    implementation: [
+      "Architected Java & Spring Boot REST APIs backed by MySQL for donor tracking, blood inventory monitoring, emergency requests, and camp coordination.",
+      "Implemented stateless JWT authentication, role-based access control (RBAC), and AES encryption to safeguard sensitive donor data.",
+      "Built donor eligibility verification workflows and integrated a Gemini AI chatbot in React.js for donation guidance and eligibility assistance.",
+    ],
+    features: [
+      "JWT authentication & role-based access control",
+      "AES encryption & donor eligibility verification",
+      "Real-time inventory monitoring & emergency coordination",
+      "Gemini AI chatbot for donation guidance",
+    ],
+    tech: [
+      "React.js",
+      "Spring Boot",
+      "Java",
+      "MySQL",
+      "JWT",
+      "REST APIs",
+      "AES",
+      "Gemini AI",
+    ],
+    architecture: [
+      {
+        id: "client",
+        label: "React.js Client & Gemini AI",
+        layer: "Presentation & Guidance",
+        summary:
+          "Guides donors through eligibility workflows with an integrated Gemini AI chatbot and role-scoped operational views.",
+        stack: ["React.js", "Gemini AI", "REST APIs"],
+      },
+      {
+        id: "api",
+        label: "Spring Boot REST & RBAC",
+        layer: "Application & Security",
+        summary:
+          "Coordinates donor tracking, blood inventory, emergency requests, and donation camps behind stateless JWT auth, RBAC, and AES encryption.",
+        stack: ["Java", "Spring Boot", "JWT", "AES"],
+      },
+      {
+        id: "db",
+        label: "MySQL Persistence",
+        layer: "Encrypted Data Layer",
+        summary:
+          "Stores encrypted donor records, eligibility states, stock levels across blood groups, and urgent dispatch logs.",
+        stack: ["MySQL"],
+      },
+    ],
+    githubUrl: "https://github.com/Saylee12R/Apheresis",
+    githubLabel: "github.com/Saylee12R/Apheresis",
   },
   {
-    name: "Supply Chain Tracker dApp",
-    featured: true,
+    id: "janmitra",
+    index: "02",
+    starName: "Sector II // Civic Intelligence",
+    title: "JanMitra",
+    subtitle: "AI-Powered Government Scheme Assistant",
+    period: "November 2026",
     description:
-      "A decentralised application built on Ethereum that brings transparency and immutability to supply chain logistics. Each step of a product's journey — from manufacturer to consumer — is recorded on-chain, making the history tamper-proof and publicly verifiable.",
-    contribution:
-      "Wrote the Solidity smart contracts, deployed on a test network using Hardhat, and connected the frontend via Ethers.js for real-time verification.",
-    tech: ["Solidity", "Hardhat", "Ethers.js", "React.js", "TypeScript", "Ethereum"],
-    github: "https://github.com/Saylee-Ramteke",
-    live: null,
-    highlight: "On-chain immutability for real-world logistics transparency",
-    image: "/supplychain.png",
-  },
-  {
-    name: "Saanjh",
-    featured: true,
-    description:
-      "A web platform created to foster community engagement and streamline social support services. Designed with a clean interface for intuitive navigation and reliable user workflows.",
-    contribution:
-      "Developed responsive UI components, integrated client-side data handling, and focused on accessible application design.",
-    tech: ["React.js", "JavaScript", "Tailwind CSS", "HTML/CSS"],
-    github: "https://github.com/Saylee-Ramteke",
-    live: null,
-    highlight: "Community interaction & social resource web platform",
-    image: "/saanjh.png",
+      "A full-stack platform helping citizens discover government schemes through personalized eligibility assessment and recommendations.",
+    problem:
+      "Public welfare programs span fragmented portals with complex eligibility criteria, making it difficult for citizens to uncover relevant schemes and assemble required documents.",
+    implementation: [
+      "Developed a Next.js, React, and TypeScript frontend supporting guided assessment, saved schemes, personalized checklists, and application tracking.",
+      "Engineered a FastAPI Python backend with SQLite persistence and a deterministic rule-based eligibility engine.",
+      "Integrated myScheme API for real-world government scheme data alongside Gemini AI conversational guidance.",
+    ],
+    features: [
+      "Rule-based eligibility engine & personalized recommendations",
+      "Application tracking, personalized checklists & saved schemes",
+      "myScheme integration for real-world government scheme data",
+      "Gemini AI conversational assistance",
+    ],
+    tech: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "FastAPI",
+      "Python",
+      "SQLite",
+      "Gemini AI",
+    ],
+    architecture: [
+      {
+        id: "workspace",
+        label: "Next.js & TypeScript UI",
+        layer: "Citizen Workspace",
+        summary:
+          "Provides guided eligibility intake, personalized scheme recommendations, saved schemes, document checklists, and application tracking.",
+        stack: ["Next.js", "React", "TypeScript"],
+      },
+      {
+        id: "engine",
+        label: "FastAPI Eligibility Engine",
+        layer: "Rule Evaluation & AI",
+        summary:
+          "Evaluates deterministic eligibility rules in Python and pairs them with Gemini AI conversational explanations.",
+        stack: ["FastAPI", "Python", "Gemini AI"],
+      },
+      {
+        id: "data",
+        label: "myScheme & SQLite Store",
+        layer: "Welfare Data & Persistence",
+        summary:
+          "Connects real-world government scheme data from myScheme API with local SQLite persistence for saved citizen applications.",
+        stack: ["SQLite"],
+      },
+    ],
+    githubUrl: "https://github.com/Saylee12R",
+    githubLabel: "github.com/Saylee12R",
   },
 ];
-
-
-export const openSource = {
-  program: "GirlScript Summer of Code 2026",
-  programUrl: "https://gssoc.girlscript.tech/",
-  role: "Open Source Contributor",
-  period: "2026",
-  description:
-    "Participated in GirlScript Summer of Code 2026, contributing to open-source projects across the program's repository ecosystem. Focused on understanding existing codebases, fixing bugs, and implementing features through collaborative pull request workflows.",
-  contributions: [
-    {
-      type: "Code Contributions",
-      detail: "Submitted pull requests fixing bugs and implementing new features in program repositories",
-    },
-    {
-      type: "Issue Resolution",
-      detail: "Identified and resolved issues in existing codebases",
-    },
-    {
-      type: "Collaboration",
-      detail: "Worked with maintainers and other contributors through GitHub's review and merge workflow",
-    },
-  ],
-};
 
 export const achievements = [
   {
-    title: "Flipkart Grid 8.0 — Semi-Finalist",
-    category: "Hackathon",
-    description:
-      "Reached the semi-final round of Flipkart Grid 8.0, one of India's most competitive engineering competitions hosted by Flipkart.",
-    icon: "🏆",
-    color: "amber",
+    title: "Flipkart GRiD 8.0",
+    rank: "National Semi-Finalist",
+    detail: "Software Development Track · Outperformed 1.5 lakh+ participants",
+    magnitude: "I",
   },
   {
-    title: "GirlScript Summer of Code 2026",
-    category: "Open Source",
-    description:
-      "Selected as an open-source contributor in GirlScript Summer of Code — a national open-source program running annually.",
-    icon: "🌐",
-    color: "green",
+    title: "GirlScript Summer of Code (GSSoC) 2026",
+    rank: "Global Rank 868 · Top 2%",
+    detail: "Out of 47,900+ participants in open-source contributions",
+    magnitude: "II",
   },
   {
-    title: "Competitive Programming",
-    category: "CP",
-    description:
-      "Active on Codeforces, CodeChef, and LeetCode. Regular participation in rated contests and problem-solving.",
-    icon: "⚡",
-    color: "sky",
+    title: "ICPC Algoqueen 2026",
+    rank: "Rank 511",
+    detail: "Competitive programming contest demonstrating algorithmic problem solving",
+    magnitude: "III",
+  },
+  {
+    title: "CodeChef",
+    rank: "3-Star · Max Rating 1600",
+    detail: "400+ algorithmic problems solved · Handle: saylee12",
+    magnitude: "IV",
+  },
+  {
+    title: "LeetCode",
+    rank: "Rating 1520",
+    detail: "150+ DSA questions solved across core topics · Handle: Saylee12",
+    magnitude: "V",
+  },
+  {
+    title: "Codeforces",
+    rank: "Newbie · Max Rating 1096",
+    detail: "100+ problems solved · Handle: obsidsay",
+    magnitude: "VI",
+  },
+  {
+    title: "JEE Main & Advanced 2025",
+    rank: "Top 10 Percentile",
+    detail: "Secured Top 10 Percentile in JEE Main and cleared JEE Advanced 2025",
+    magnitude: "VII",
   },
 ];
 
-export const nav = [
-  { label: "Home", href: "#home" },
-  { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
-  { label: "Projects", href: "#projects" },
-  { label: "Open Source", href: "#opensource" },
-  { label: "Achievements", href: "#achievements" },
-  { label: "Contact", href: "#contact" },
+export const stackGroups = [
+  {
+    category: "Languages",
+    items: [
+      "Java",
+      "JavaScript",
+      "TypeScript",
+      "Python",
+      "C++",
+      "C",
+      "SQL",
+      "HTML",
+      "CSS",
+      "Bash",
+    ],
+  },
+  {
+    category: "Frameworks",
+    items: ["Spring Boot", "Spring Security", "React.js", "Bootstrap"],
+  },
+  {
+    category: "Blockchain",
+    items: ["Solidity", "Hardhat", "Ethers.js"],
+  },
+  {
+    category: "Tools & Platforms",
+    items: [
+      "Git",
+      "GitHub",
+      "VS Code",
+      "JWT Authentication",
+      "Vercel",
+      "Linux",
+      "Windows",
+      "macOS",
+    ],
+  },
+] as const;
+
+export type StackItemDetail = {
+  category: "Languages" | "Frameworks" | "Blockchain" | "Tools & Platforms";
+  role: string;
+  projects: ("apheresis" | "janmitra")[];
+  related: string[];
+};
+
+export const stackDetails: Record<string, StackItemDetail> = {
+  Java: {
+    category: "Languages",
+    role: "Object-oriented backend engineering for Spring Boot services and algorithmic problem solving.",
+    projects: ["apheresis"],
+    related: ["Spring Boot", "Spring Security", "SQL", "JWT Authentication"],
+  },
+  JavaScript: {
+    category: "Languages",
+    role: "Interactive frontend logic and Web3 smart-contract scripting across React applications.",
+    projects: ["apheresis", "janmitra"],
+    related: ["TypeScript", "React.js", "Ethers.js", "Hardhat", "HTML", "CSS"],
+  },
+  TypeScript: {
+    category: "Languages",
+    role: "Type-safe Next.js and React interfaces for guided workflows and state management.",
+    projects: ["janmitra"],
+    related: ["JavaScript", "React.js", "HTML", "CSS", "Vercel"],
+  },
+  Python: {
+    category: "Languages",
+    role: "Backend API services, FastAPI rule-based eligibility evaluation, and machine learning coursework.",
+    projects: ["janmitra"],
+    related: ["SQL", "Git", "Linux"],
+  },
+  "C++": {
+    category: "Languages",
+    role: "Data structures, algorithms, and competitive programming across CodeChef, LeetCode, and Codeforces.",
+    projects: [],
+    related: ["C", "Java", "Git"],
+  },
+  C: {
+    category: "Languages",
+    role: "Foundational system programming, memory models, and algorithmic coursework at IIIT Lucknow.",
+    projects: [],
+    related: ["C++", "Linux", "Bash"],
+  },
+  SQL: {
+    category: "Languages",
+    role: "Relational schema design, DBMS queries, and transactional persistence with MySQL and SQLite.",
+    projects: ["apheresis", "janmitra"],
+    related: ["Java", "Spring Boot", "Python"],
+  },
+  HTML: {
+    category: "Languages",
+    role: "Semantic document structure and accessible web interface markup.",
+    projects: ["apheresis", "janmitra"],
+    related: ["CSS", "Bootstrap", "React.js", "JavaScript"],
+  },
+  CSS: {
+    category: "Languages",
+    role: "Responsive layout architecture, visual hierarchy, and compositor animations.",
+    projects: ["apheresis", "janmitra"],
+    related: ["HTML", "Bootstrap", "React.js", "TypeScript"],
+  },
+  Bash: {
+    category: "Languages",
+    role: "Shell automation, scripting workflows, and Linux CLI tooling.",
+    projects: [],
+    related: ["Linux", "Git", "C"],
+  },
+  "Spring Boot": {
+    category: "Frameworks",
+    role: "Production REST APIs for donor tracking, blood stock monitoring, and emergency coordination.",
+    projects: ["apheresis"],
+    related: ["Java", "Spring Security", "JWT Authentication", "SQL"],
+  },
+  "Spring Security": {
+    category: "Frameworks",
+    role: "Role-based access control (RBAC) and request authorization filters for healthcare endpoints.",
+    projects: ["apheresis"],
+    related: ["Spring Boot", "JWT Authentication", "Java"],
+  },
+  "React.js": {
+    category: "Frameworks",
+    role: "Component-driven frontend architecture powering Apheresis and JanMitra user interfaces.",
+    projects: ["apheresis", "janmitra"],
+    related: ["JavaScript", "TypeScript", "HTML", "CSS", "Vercel"],
+  },
+  Bootstrap: {
+    category: "Frameworks",
+    role: "Responsive grid and UI utility components for web design and application development.",
+    projects: ["apheresis"],
+    related: ["HTML", "CSS", "React.js"],
+  },
+  Solidity: {
+    category: "Blockchain",
+    role: "Smart contract design and decentralized logic exploration.",
+    projects: [],
+    related: ["Hardhat", "Ethers.js", "JavaScript"],
+  },
+  Hardhat: {
+    category: "Blockchain",
+    role: "Local Ethereum contract compilation, testing, and deployment workflows.",
+    projects: [],
+    related: ["Solidity", "Ethers.js", "JavaScript", "Git"],
+  },
+  "Ethers.js": {
+    category: "Blockchain",
+    role: "Client-side wallet and smart-contract RPC interactions in JavaScript.",
+    projects: [],
+    related: ["Solidity", "Hardhat", "JavaScript", "React.js"],
+  },
+  Git: {
+    category: "Tools & Platforms",
+    role: "Distributed version control across full-stack builds and GSSoC 2026 open-source contributions.",
+    projects: ["apheresis", "janmitra"],
+    related: ["GitHub", "VS Code", "Bash", "Linux"],
+  },
+  GitHub: {
+    category: "Tools & Platforms",
+    role: "Source hosting, collaborative pull requests, and open-source workflows (@Saylee12R).",
+    projects: ["apheresis", "janmitra"],
+    related: ["Git", "Vercel", "VS Code"],
+  },
+  "VS Code": {
+    category: "Tools & Platforms",
+    role: "Primary development environment for full-stack TypeScript, Python, and Java engineering.",
+    projects: ["apheresis", "janmitra"],
+    related: ["Git", "GitHub", "Linux"],
+  },
+  "JWT Authentication": {
+    category: "Tools & Platforms",
+    role: "Stateless token verification protecting sensitive donor and hospital workflows.",
+    projects: ["apheresis"],
+    related: ["Spring Security", "Spring Boot", "Java"],
+  },
+  Vercel: {
+    category: "Tools & Platforms",
+    role: "Frontend deployment and production hosting for Next.js and React web experiences.",
+    projects: ["janmitra"],
+    related: ["TypeScript", "React.js", "GitHub"],
+  },
+  Linux: {
+    category: "Tools & Platforms",
+    role: "Unix environment for system programming, shell scripting, and backend deployment.",
+    projects: ["apheresis", "janmitra"],
+    related: ["Bash", "C", "Git", "macOS"],
+  },
+  Windows: {
+    category: "Tools & Platforms",
+    role: "Cross-platform development and testing environment.",
+    projects: [],
+    related: ["VS Code", "Git", "Linux", "macOS"],
+  },
+  macOS: {
+    category: "Tools & Platforms",
+    role: "Unix-based workstation for full-stack web and API development.",
+    projects: ["janmitra"],
+    related: ["VS Code", "Git", "Linux", "Bash"],
+  },
+};
+
+export const education = [
+  {
+    institution: "Indian Institute of Information Technology, Lucknow",
+    degree: "B.Tech — Computer Science and Business",
+    period: "August 2025 – July 2029",
+    score: "GPA: 8.35",
+    highlight: "Core undergraduate coursework spanning systems, algorithms, DBMS, web engineering & ML.",
+    courses:
+      "Database Management Systems, Data Structures, Web Design & Application Development, Object-Oriented Programming, Machine Learning, System Programming & Scripting",
+  },
+  {
+    institution: "Shri Sant Dnyaneshwar Junior College, Maharashtra",
+    degree: "Intermediate, Maharashtra State Board",
+    period: "July 2024 – March 2025",
+    score: "89.33%",
+    highlight: "Secured Top 10 Percentile in JEE Main and cleared JEE Advanced 2025 alongside board studies.",
+  },
+  {
+    institution: "Jawahar Navodaya Vidyalaya, Gondia",
+    degree: "Matriculation, CBSE",
+    period: "July 2022 – March 2023",
+    score: "91.40%",
+    highlight: "Completed secondary schooling under CBSE curriculum with distinction.",
+  },
 ];
+
+export const responsibility = {
+  role: "Member, Utkrisht — Fine Arts Society, IIIT Lucknow",
+  period: "August 2026 – Present",
+  detail: "Assisted in organizing cultural and fine arts events in college.",
+};

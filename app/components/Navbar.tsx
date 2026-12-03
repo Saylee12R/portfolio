@@ -1,149 +1,172 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, FileText } from "lucide-react";
+import { useState, useEffect, useRef } from "react";
+import { Menu, X } from "lucide-react";
 import { nav, personal } from "../data";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState("home");
+  const [activeId, setActiveId] = useState<string>("");
   const [mobileOpen, setMobileOpen] = useState(false);
+  const navRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-
-      // Active section tracking
-      const sections = nav.map((item) => item.href.replace("#", "")).slice();
-      for (const section of sections.reverse()) {
-        const el = document.getElementById(section);
-        if (el) {
-          const rect = el.getBoundingClientRect();
-          if (rect.top <= 100) {
-            setActiveSection(section);
-            break;
-          }
-        }
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 28);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const handleNavClick = (href: string) => {
-    setMobileOpen(false);
-    const id = href.replace("#", "");
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth" });
-    }
-  };
+  useEffect(() => {
+    const sections = nav
+      .map((item) => document.getElementById(item.id))
+      .filter((el): el is HTMLElement => Boolean(el));
+
+    if (!sections.length) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActiveId(entry.target.id);
+          }
+        }
+      },
+      { rootMargin: "-40% 0px -50% 0px", threshold: 0 }
+    );
+
+    sections.forEach((sec) => observer.observe(sec));
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [mobileOpen]);
 
   return (
-    <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+    <header
+      className={`fixed top-0 inset-x-0 z-50 transition-colors duration-300 ${
         scrolled
-          ? "bg-[#09090b]/90 backdrop-blur-md border-b border-white/[0.04]"
-          : "bg-transparent py-2"
+          ? "bg-[#080b18]/80 backdrop-blur-md border-b border-[#e5e5ff]/[0.08]"
+          : "bg-transparent border-b border-transparent"
       }`}
-      aria-label="Main navigation"
     >
-      <div className="container">
-        <div className="flex items-center justify-between h-14 md:h-16">
-          {/* Logo */}
-          <button
-            onClick={() => handleNavClick("#home")}
-            className="font-mono text-sm font-semibold tracking-tight text-white hover:text-indigo-400 transition-colors"
-            aria-label="Go to home"
+      <div className="mx-auto max-w-[1160px] px-6 sm:px-10">
+        <div className="flex h-20 items-center justify-between gap-6">
+          {/* Natural Floating Brand */}
+          <a
+            href="#home"
+            className="font-editorial text-2xl font-medium tracking-tight text-[#f1f0f5] hover:text-[#a99bff] transition-colors"
           >
-            saylee.r
-          </button>
+            {personal.name}
+          </a>
 
-          {/* Desktop nav */}
-          <div className="hidden md:flex items-center gap-6">
+          {/* Minimal Floating Navigation */}
+          <nav
+            ref={navRef}
+            aria-label="Primary"
+            className="scrollspy-nav hidden md:flex items-center gap-7"
+          >
             {nav.map((item) => {
-              const isActive = activeSection === item.href.replace("#", "");
+              const isActive = activeId === item.id;
               return (
-                <button
-                  key={item.href}
-                  onClick={() => handleNavClick(item.href)}
-                  className={`text-xs font-mono tracking-wide transition-all duration-150 ${
+                <a
+                  key={item.id}
+                  href={item.href}
+                  aria-current={isActive ? "true" : "false"}
+                  className={`scrollspy-link text-[13px] tracking-wide transition-colors ${
                     isActive
-                      ? "text-indigo-400"
-                      : "text-zinc-500 hover:text-zinc-300"
+                      ? "target-current text-[#a99bff]"
+                      : "text-[#939bb0] hover:text-[#f1f0f5]"
                   }`}
-                  aria-current={isActive ? "true" : undefined}
                 >
                   {item.label}
-                </button>
+                </a>
               );
             })}
             <a
               href={personal.resume}
               target="_blank"
               rel="noopener noreferrer"
-              className="ml-2 flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-mono font-medium text-white bg-indigo-500/20 hover:bg-indigo-500/30 transition-all duration-150"
+              className="text-[13px] font-medium text-[#a99bff] border-b border-[#a99bff]/40 pb-0.5 hover:border-[#a99bff] hover:text-[#e5e5ff] transition-colors"
             >
-              <FileText size={12} />
               Resume
             </a>
-          </div>
-
-          {/* Mobile toggle */}
-          <div className="md:hidden flex items-center">
             <button
-              className="p-2 -mr-2 text-zinc-400 hover:text-zinc-200 transition-colors"
-              onClick={() => setMobileOpen(!mobileOpen)}
-              aria-label={mobileOpen ? "Close menu" : "Open menu"}
-              aria-expanded={mobileOpen}
+              type="button"
+              onClick={() => window.dispatchEvent(new CustomEvent("open-command-palette"))}
+              aria-label="Open command palette (Command or Control + K)"
+              className="font-mono-celestial text-[11px] text-[#939bb0] hover:text-[#f1f0f5] border border-[#e5e5ff]/12 rounded px-2 py-0.5 transition-colors"
             >
-              {mobileOpen ? <X size={18} /> : <Menu size={18} />}
+              ⌘K
             </button>
-          </div>
+          </nav>
+
+          {/* Mobile Menu Button */}
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-observatory-nav"
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            className="md:hidden inline-flex h-10 w-10 items-center justify-center text-[#f1f0f5]"
+          >
+            {mobileOpen ? (
+              <X className="h-5 w-5" aria-hidden="true" />
+            ) : (
+              <Menu className="h-5 w-5" aria-hidden="true" />
+            )}
+          </button>
         </div>
       </div>
 
-      {/* Mobile menu */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.2 }}
-            className="md:hidden bg-[#09090b]/95 backdrop-blur-md border-b border-white/[0.04]"
+      {/* Mobile Menu */}
+      {mobileOpen && (
+        <div
+          id="mobile-observatory-nav"
+          className="md:hidden bg-[#080b18]/95 backdrop-blur-lg border-t border-[#e5e5ff]/[0.08]"
+        >
+          <nav
+            aria-label="Mobile"
+            className="mx-auto max-w-[1160px] px-6 py-8 flex flex-col gap-5"
           >
-            <div className="container py-4 flex flex-col gap-4">
-              {nav.map((item) => {
-                const isActive = activeSection === item.href.replace("#", "");
-                return (
-                  <button
-                    key={item.href}
-                    onClick={() => handleNavClick(item.href)}
-                    className={`text-left text-sm font-mono tracking-wide ${
-                      isActive ? "text-indigo-400" : "text-zinc-400"
-                    }`}
-                  >
-                    {item.label}
-                  </button>
-                );
-              })}
+            {nav.map((item) => (
               <a
-                href={personal.resume}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-sm font-mono text-white mt-2"
+                key={item.id}
+                href={item.href}
                 onClick={() => setMobileOpen(false)}
+                className="font-editorial text-2xl text-[#f1f0f5] hover:text-[#a99bff] transition-colors"
               >
-                <FileText size={14} />
-                View Resume
+                {item.label}
               </a>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </nav>
+            ))}
+            <a
+              href={personal.resume}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMobileOpen(false)}
+              className="pt-4 border-t border-[#e5e5ff]/[0.08] text-sm font-medium text-[#a99bff]"
+            >
+              Resume (PDF) ↗
+            </a>
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false);
+                window.dispatchEvent(new CustomEvent("open-command-palette"));
+              }}
+              className="text-left font-mono-celestial text-xs text-[#939bb0] hover:text-[#f1f0f5]"
+            >
+              Command Palette (⌘K)
+            </button>
+          </nav>
+        </div>
+      )}
+    </header>
   );
 }
